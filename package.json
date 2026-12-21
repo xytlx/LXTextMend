@@ -1,7 +1,7 @@
 {
-  "name": "xytlxtextmend",
+  "name": "lxtextmend",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Offline text cleanup with reversible whitespace edits",
   "type": "module",
   "license": "MIT",

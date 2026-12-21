@@ -1,6 +1,6 @@
-# XytlxTextMend · 扩展说明
+# LXTextMend · 扩展说明
 
-v0.1.1 仅在 [GitHub Releases](https://github.com/xytlx/XytlxTextMend/releases) 免费发布。解压后通过开发者模式加载。没有浏览器商店上架或付费注册计划。
+v0.1.2 仅在 [GitHub Releases](https://github.com/xytlx/LXTextMend/releases) 免费发布。解压后通过开发者模式加载。没有浏览器商店上架或付费注册计划。
 
 ## 权限与数据处理
 

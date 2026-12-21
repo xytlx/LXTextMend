@@ -7,7 +7,7 @@ const {pathToFileURL}=require('node:url');
 const assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
 const out=path.join(root,'.qa');
-const file=path.resolve(process.argv[2]||path.join(root,'XytlxTextMend.html'));
+const file=path.resolve(process.argv[2]||path.join(root,'LXTextMend.html'));
 const url=pathToFileURL(file).href;
 async function run(){
  assert.ok(fs.existsSync(file),'Standalone HTML missing');

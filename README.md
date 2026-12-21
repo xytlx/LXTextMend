@@ -1,6 +1,6 @@
-# XytlxTextMend · 文本排版修复器
+# LXTextMend · 文本排版修复器
 
-> [权利与来源](RIGHTS.md) · [下载最新版](https://github.com/xytlx/XytlxTextMend/releases/latest)　原项目名为 PastePure，0.1.1 起改用 XytlxTextMend。保留原有版权署名和历史版本以便追溯。
+> [权利与来源](RIGHTS.md) · [下载最新版](https://github.com/xytlx/LXTextMend/releases/latest)　原项目名为 PastePure，0.1.1 版名为 XytlxTextMend，自 0.1.2 起改用 LXTextMend。保留原有版权署名和历史版本以便追溯。
 
 
 把从网页、聊天窗口或 PDF 复制的文字整理成便于继续编辑的纯文本。中文 / English，可离线使用。开源协议为 MIT。
@@ -9,7 +9,7 @@
 
 ## 第一次使用
 
-1. 只需保存 **[XytlxTextMend.html](XytlxTextMend.html)**，双击后用 Edge 或 Chrome 打开。若在 GitHub 看到网页代码，请先点下载原文件。无需下载源码包或安装开发工具。
+1. 只需保存 **[LXTextMend.html](LXTextMend.html)**，双击后用 Edge 或 Chrome 打开。若在 GitHub 看到网页代码，请先点下载原文件。无需下载源码包或安装开发工具。
 2. 点 **试试示例**，或在原文框按 **Ctrl + V** 粘贴文字。在 Mac 上用 **⌘ + V**。原文保留在左侧，右侧自动展示结果。窄窗口下结果在下方。
 3. 核对文字后点 **复制结果**，粘贴到 Word、记事本等应用。点下载图标可以另存 UTF-8 文本副本。
 
