@@ -1,6 +1,6 @@
-# PastePure
+# XytlxTextMend
 
-A local, bilingual whitespace cleaner. Download [PastePure.html](../PastePure.html), open it in Edge or Chrome, and choose **EN**. Try a sample or paste plain text, inspect the preview, then copy it or save a TXT file. If the clipboard buttons are blocked, use your usual paste and copy shortcuts.
+A local, bilingual whitespace cleaner. Download [XytlxTextMend.html](../XytlxTextMend.html), open it in Edge or Chrome, and choose **EN**. Try a sample or paste plain text, inspect the preview, then copy it or save a TXT file. If the clipboard buttons are blocked, use your usual paste and copy shortcuts.
 
 - **Everyday** reduces redundant spacing, trims ordinary line edges and joins lines after commas.
 - **PDF text** works on text you already copied. It also joins unfinished lines and closes gaps between Chinese characters. Review headings, tables and formulas. No OCR or PDF parsing.

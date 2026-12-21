@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22%2300796c%22%2F%3E%3Cpath%20fill%3D%22%236cdfc4%22%20d%3D%22M9%2027V13l21-5-8%2021-6-4-4%207z%22%2F%3E%3Cpath%20d%3D%22m7%2015%2025-8-18%2013zM16%2022%2032%207l-8%2024z%22%20fill%3D%22white%22%2F%3E%3Cpath%20d%3D%22m14%2020-2%2012%204-10L32%207z%22%20fill%3D%22%2335c0ab%22%2F%3E%3C%2Fsvg%3E">
-<title>PastePure · 文本排版修复器</title>
+<title>XytlxTextMend · 文本排版修复器</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:light;--bg:#f5f8f9;--card:#fff;--ink:#152e38;--sub:#526775;--rule:#dce5e8;--bar:#e9eff1;--wash:#ebf8f4;--mint:#007568;--button:#007567;--hover:#005f55;--focus:#075fc1;--weak:#778993;--muted:#f8fafb;--shadow:0 3px 12px #233e4d06,0 1px 2px #233e4d06}
@@ -241,7 +241,7 @@ body:has(dialog[open]){overflow:hidden}
 </div>
 </main>
 <footer class="wrap row"><span class="row privacy"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2q4 3 9 3 0 13-9 17Q3 18 3 5q5 0 9-3ZM8 12l3 3 5-6"/></svg><span data-i="离线处理，文字不会上传或自动保存|Offline · No uploads or autosave"></span></span>
-<span class="version">PastePure　v0.1.0</span></footer>
+<span class="version">XytlxTextMend　v0.1.1</span></footer>
 <dialog id="modal" aria-labelledby="dialogTitle">
 <div class="dialoghead row"><h2 id="dialogTitle"></h2><button class="icon" id="close" data-label="关闭|Close"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
 <div class="dialogbody" id="dialogBody"></div>
@@ -414,7 +414,7 @@ const phrases={
  indent:['去掉共同缩进','Remove common indent','只移除所有非空行开头完全相同的空格或制表符。','Strip the exact indent shared by all nonempty lines.']
 };
 function sample(){
- if(mode==='code')return '    def welcome(name):\n        message = "Hello,  " + name\n        return message\n\n    print(welcome("PastePure"))';
+ if(mode==='code')return '    def welcome(name):\n        message = "Hello,  " + name\n        return message\n\n    print(welcome("XytlxTextMend"))';
  if(mode==='pdf')return L('深 海 中 的 微 生 物\n能在极端环境中生存。研究人员发\n现，它们可以利用化学能。\n\n\n这些结果为理解生命的适应机\n制提供了新的线索。','Deep-sea microbes live in\nextreme environments. Researchers\nfound that they can use chemical energy.\n\n\nThese results shed light on\nhow life adapts.');
  return L('  周末的   阅读计划   \n\n\n清晨的阳光洒在书桌上，\n我给自己泡了   一杯茶。\n\n\n  今天想读完手头的这本书，\n再把喜欢的  句子摘抄下来。  \n\n下午，去公园走一走。','   Weekend   reading notes   \n\n\nIn the morning,\nI made a   cup of tea.\n\n\n  When I finish this book,\nI will write down a few   favorite lines.   \n\nThen I will go for a walk.');
 }
@@ -429,7 +429,7 @@ function setTheme(){
 }
 function translate(){
  document.documentElement.lang=en?'en':'zh-CN';
- document.title=L('PastePure · 文本排版修复器','PastePure · Text cleaner');
+ document.title=L('XytlxTextMend · 文本排版修复器','XytlxTextMend · Text cleaner');
  document.querySelectorAll('[data-i]').forEach(n=>n.textContent=L(...n.dataset.i.split('|')));
  document.querySelectorAll('[data-label]').forEach(n=>{
   const label=L(...n.dataset.label.split('|'));
@@ -563,7 +563,7 @@ $('save').onclick=()=>{
  if(!output.value)return;
  const a=document.createElement('a');
  const url=URL.createObjectURL(new Blob(['\uFEFF',output.value],{type:'text/plain;charset=utf-8'}));
- a.href=url;a.download='PastePure-'+Date.now()+'.txt';a.click();
+ a.href=url;a.download='XytlxTextMend-'+Date.now()+'.txt';a.click();
  setTimeout(()=>URL.revokeObjectURL(url),30000);
  notice(L('已请求下载 TXT 文件，请查看浏览器下载列表。','Check your browser downloads for the TXT file.'));
 };
@@ -681,4 +681,28 @@ refresh();
 
 })();
 </script>
+<!--
+MIT License
+
+Copyright (c) 2026 PastePure contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
 </body></html>

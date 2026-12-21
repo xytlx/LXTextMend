@@ -22,7 +22,7 @@ const phrases={
  indent:['去掉共同缩进','Remove common indent','只移除所有非空行开头完全相同的空格或制表符。','Strip the exact indent shared by all nonempty lines.']
 };
 function sample(){
- if(mode==='code')return '    def welcome(name):\n        message = "Hello,  " + name\n        return message\n\n    print(welcome("PastePure"))';
+ if(mode==='code')return '    def welcome(name):\n        message = "Hello,  " + name\n        return message\n\n    print(welcome("XytlxTextMend"))';
  if(mode==='pdf')return L('深 海 中 的 微 生 物\n能在极端环境中生存。研究人员发\n现，它们可以利用化学能。\n\n\n这些结果为理解生命的适应机\n制提供了新的线索。','Deep-sea microbes live in\nextreme environments. Researchers\nfound that they can use chemical energy.\n\n\nThese results shed light on\nhow life adapts.');
  return L('  周末的   阅读计划   \n\n\n清晨的阳光洒在书桌上，\n我给自己泡了   一杯茶。\n\n\n  今天想读完手头的这本书，\n再把喜欢的  句子摘抄下来。  \n\n下午，去公园走一走。','   Weekend   reading notes   \n\n\nIn the morning,\nI made a   cup of tea.\n\n\n  When I finish this book,\nI will write down a few   favorite lines.   \n\nThen I will go for a walk.');
 }
@@ -37,7 +37,7 @@ function setTheme(){
 }
 function translate(){
  document.documentElement.lang=en?'en':'zh-CN';
- document.title=L('PastePure · 文本排版修复器','PastePure · Text cleaner');
+ document.title=L('XytlxTextMend · 文本排版修复器','XytlxTextMend · Text cleaner');
  document.querySelectorAll('[data-i]').forEach(n=>n.textContent=L(...n.dataset.i.split('|')));
  document.querySelectorAll('[data-label]').forEach(n=>{
   const label=L(...n.dataset.label.split('|'));
@@ -171,7 +171,7 @@ $('save').onclick=()=>{
  if(!output.value)return;
  const a=document.createElement('a');
  const url=URL.createObjectURL(new Blob(['\uFEFF',output.value],{type:'text/plain;charset=utf-8'}));
- a.href=url;a.download='PastePure-'+Date.now()+'.txt';a.click();
+ a.href=url;a.download='XytlxTextMend-'+Date.now()+'.txt';a.click();
  setTimeout(()=>URL.revokeObjectURL(url),30000);
  notice(L('已请求下载 TXT 文件，请查看浏览器下载列表。','Check your browser downloads for the TXT file.'));
 };

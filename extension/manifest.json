@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "PastePure · 文本排版修复器",
-  "version": "0.1.0",
+  "name": "XytlxTextMend · 文本排版修复器",
+  "version": "0.1.1",
   "description": "粘贴文字，离线修复空格、断行和缩进。Review and restore individual text edits offline.",
   "action": {
-    "default_title": "打开 PastePure"
+    "default_title": "打开 XytlxTextMend"
   },
   "icons": {
     "16": "icon-16.png",
