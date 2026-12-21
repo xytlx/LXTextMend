@@ -1,0 +1,15 @@
+{
+  "name": "pastepure",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Offline text cleanup with reversible whitespace edits",
+  "type": "module",
+  "license": "MIT",
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check && node --test",
+    "browser": "node scripts/browser.cjs"
+  }
+}
