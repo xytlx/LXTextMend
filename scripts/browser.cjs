@@ -29,7 +29,12 @@ async function run(){
    await p.screenshot({path:path.join(out,name+'.png'),fullPage:true});
  }
  assert.equal(await preview(),'');
- await fit('home');assert.ok(await p.isDisabled('#copy'));
+ assert.equal(await p.locator('html').getAttribute('lang'),'en');
+ await fit('home');
+ await p.fill('#input','Title   测试');
+ await p.click('#zh');
+ assert.equal(await val('#input'),'Title   测试');
+ await p.reload();assert.equal(await p.locator('html').getAttribute('lang'),'zh-CN');assert.ok(await p.isDisabled('#copy'));
  await p.click('#sample');
  assert.ok(await p.isVisible('#undo'),'Undo the first sample');
  await p.click('#undo');assert.equal(await val('#input'),'');
@@ -68,9 +73,9 @@ async function run(){
  await fit('demo');
  await p.click('#changes');await fit('details');await p.keyboard.press('Escape');
  await p.click('#theme');await fit('night');await p.click('#theme');
- await p.click('#language');assert.equal(await p.locator('html').getAttribute('lang'),'en');
+ await p.click('#en');assert.equal(await p.locator('html').getAttribute('lang'),'en');
  const visible=await p.locator('main').innerText();assert.match(visible,/Copy/);
- await p.click('#language');
+ await p.click('#zh');
  for(const [w,h] of [[1440,870],[1024,768],[768,950],[375,810],[812,375],[320,640]]){
    await p.setViewportSize({width:w,height:h});await fit('demo-'+w);
    if(w===375||w===320){

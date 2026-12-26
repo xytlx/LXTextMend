@@ -14,7 +14,7 @@ const dir=path.resolve(process.argv[2] || path.join(__dirname,'../extension'));
    p.on('pageerror',e=>errors.push(e.message));
    p.on('request',r=>{if(!r.url().startsWith('chrome-extension:'))requests.push(r.url())});
    await p.goto(worker.url().replace('open.js','index.html'));
-   await p.click('#sample');assert.match(await p.inputValue('#result'),/一杯茶/);
+   assert.equal(await p.locator('html').getAttribute('lang'),'en');await p.click('#zh');await p.click('#sample');assert.match(await p.inputValue('#result'),/一杯茶/);
    await p.click('#undo');assert.equal(await p.inputValue('#result'),'');
    await p.fill('#input','one   two');
    assert.equal(await p.inputValue('#result'),'one two');

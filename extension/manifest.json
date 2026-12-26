@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "LXTextMend · 文本排版修复器",
-  "version": "0.1.2",
-  "description": "粘贴文字，离线修复空格、断行和缩进。Review and restore individual text edits offline.",
+  "name": "LXTextMend – Text cleaner",
+  "version": "0.2.0",
+  "description": "Fix spacing, line breaks and indentation in pasted text. Review or restore individual edits offline.",
   "action": {
-    "default_title": "打开 LXTextMend"
+    "default_title": "Open LXTextMend"
   },
   "icons": {
     "16": "icon-16.png",

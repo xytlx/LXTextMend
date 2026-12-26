@@ -1,40 +1,66 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 @@CSP@@
-<title>LXTextMend · 文本排版修复器</title>
+<title>LXTextMend · Text cleaner</title>
 @@CSS@@
 </head>
-<body>
+<body data-workspace="draft">
 <a href="#input" class="skip" data-i="跳到原文|Skip to original"></a>
-<header class="top"><div class="wrap head">
-<div class="brand">@@BRAND@@<span>Paste<span>Pure</span></span></div>
+<div class="station">
+<aside class="modebar" aria-label="Cleanup mode" data-label="修复模式|Cleanup mode">
+<div class="brand">@@BRAND@@<span>LXTextMend</span></div>
+<div class="rail-title" data-i="修复模式|Cleanup mode"></div>
+<div class="modes" role="group" data-label="选择修复模式|Choose a cleanup mode">
+<button value="text" aria-pressed="true">:text:<span><b data-i="日常文本|Everyday"></b><small data-i="空格与段落|Spaces and paragraphs"></small></span></button>
+<button value="pdf" aria-pressed="false">:file:<span><b data-i="PDF 段落|PDF text"></b><small data-i="修复意外换行|Join wrapped lines"></small></span></button>
+<button value="code" aria-pressed="false">:code:<span><b data-i="代码缩进|Code"></b><small data-i="保留相对缩进|Keep relative indents"></small></span></button>
+</div>
+<div class="settings">
+<button id="options" aria-haspopup="dialog">:sliders:<span data-i="修复选项|Options"></span><span id="dot" hidden></span></button>
+<button id="reset" hidden data-i="恢复默认|Reset"></button>
+</div>
+<div class="rail-end">
+<svg class="valley" viewBox="0 0 280 224" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <linearGradient id="haze" x1="0" x2="0.14" y1="0" y2="1"><stop stop-color="#123b33" stop-opacity="0"/><stop offset=".8" stop-color="#a2caa4"/></linearGradient>
+ <linearGradient id="ridge" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#397661"/><stop offset="1" stop-color="#1a5046"/></linearGradient>
+ <linearGradient id="sun" x2=".1" y2="1"><stop stop-color="#ffedbd"/><stop offset="1" stop-color="#f6aa62"/></linearGradient>
+ <g id="fir"><path d="m0 0 6 17H3l6 12H5l8 18h-26l8-18h-4l6-12h-3Z"/><path d="M-1 41H1V58H-1Z"/></g>
+ </defs>
+ <path fill="url(#haze)" d="M0 0h280v180H0z"/>
+ <circle cx="187" cy="99" r="36" fill="url(#sun)"/>
+ <path fill="#fcedcb" opacity=".7" d="M40 94h63l-30-1-5-1-5 1zm86-10h94l-30-2-4 1zm65 17h70l-34-2-5 1z"/>
+ <path d="m0 111 25 3 20-8 19 3 29-12 19 3 20 9 26 4 16 10 43-11 30 6 17-20 16-4v112H0Z" fill="#8fb69c"/>
+ <path d="m0 84 18 4 24 17 39 17 24 3 35 21 32-5 45-17 24-4 39-27v108H0Z" fill="#60987d"/>
+ <path d="m0 105 22 7 32 18 34 7 34 14 36 5 54-25 26-4 42-20v104H0Z" fill="url(#ridge)"/>
+ <path d="M0 189q58-38 150-30c37-9 74-1 130-37v102H0Z" fill="#1b5448"/>
+ <path d="M149 156c57 12-30 8-20 13 10 6 72-1 51 12s-53 17-43 37h-36c21-27 80-35 71-38-9-4-51 1-53-8s65-9 30-16Z" fill="#bfdeb1"/>
+ <g fill="#173f37">
+ <use href="#fir" transform="translate(222 126) scale(.6)"/><use href="#fir" transform="translate(233 125) scale(.85)"/><use href="#fir" transform="translate(252 106) scale(1.1)"/><use href="#fir" transform="translate(267 96) scale(1.3)"/>
+ <use href="#fir" transform="translate(62 136) scale(.65)"/><use href="#fir" transform="translate(45 112) scale(1.1)"/><use href="#fir" transform="translate(17 92) scale(1.35)"/>
+ </g>
+ <path d="M0 139q35 16 62 30t48 18q59 18 170-45v82H0Z" fill="#113c34"/>
+ <path d="M0 149q33 24 68 33t36 10q-46 1-104-28zm280 13q-43 12-69 28 41-16 69-15z" fill="#23594a"/>
+ <path d="M66 72q5-2 9 1 3-5 9-5m-2-8q4-1 7 1 2-4 6-5M106 76q5-2 9 1 3-5 9-5" stroke="#d2e9ca" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
+<span class="row privacy">:shield:<span data-i="仅在本机处理|Offline processing"></span></span>
+</div></aside>
+<main class="workspace">
+<header class="head">
+<div class="kicker" data-i="排版工作台|Writing desk"></div>
 <div class="row actions">
-<button id="help" class="quiet" data-label="使用帮助|Help">:help:<span data-i="使用帮助|Help"></span></button>
-<span class="divider"></span>
-<button id="language" class="quiet" aria-label="English">:globe:<span>EN</span></button>
-<button id="theme" class="icon"></button>
+<button id="help" data-label="使用帮助|Help">:help:<span data-i="使用帮助|Help"></span></button>
+<button id="theme" class="icon"></button><div class="lx-languages" role="group" aria-label="Language" ><button type="button" id="en" lang="en" aria-pressed="true">English</button><button type="button" id="zh" lang="zh-CN" aria-pressed="false">简体中文</button></div>
 </div>
-</div></header>
-<main class="wrap">
+</header>
 <div class="heading">
-<div><h1 data-i="文本排版修复器|Text cleaner"></h1>
-<p data-i="粘贴文字，自动整理多余的空格、空行和断行。|Paste plain text to tidy spaces, blank lines and broken paragraphs."></p></div>
-<button id="sample" class="soft">:flask:<span data-i="试试示例|Try a sample"></span></button>
-</div>
-<div class="toolbar row">
-<div class="modes row" role="group" data-label="选择修复模式|Cleanup mode">
-<button value="text" aria-pressed="true">:text:<span data-i="日常文本|Everyday"></span></button>
-<button value="pdf" aria-pressed="false">:file:<span data-i="PDF 段落|PDF text"></span></button>
-<button value="code" aria-pressed="false">:code:<span data-i="代码缩进|Code"></span></button>
-</div>
-<div class="row settings">
-<button id="reset" class="link" hidden data-i="恢复默认|Reset"></button>
-<button id="options" class="quiet" aria-haspopup="dialog">:sliders:<span data-i="修复选项|Options"></span><span id="dot" hidden></span></button>
-</div></div>
+<div><h1 data-i="文本排版修复|Clean up text"></h1>
+<p data-i="在左侧输入原文，核对排版后再复制。|Paste text on the left and review the changes before copying."></p></div>
+<button id="sample" class="soft">:flask:<span data-i="试试示例|Try a sample"></span></button></div>
 <div class="work">
 <section class="panel" id="left">
 <div class="bar">
@@ -59,7 +85,7 @@
 <div class="bridge" aria-hidden="true">:arrow:</div>
 <section class="panel" id="right">
 <div class="bar">
-<h2><label for="result">:spark:<span data-i="修复结果|Result"></span></label></h2>
+<h2><label for="result">:spark:<span data-i="修复结果|Clean copy"></span></label></h2>
 <button class="link" id="changes" aria-haspopup="dialog" hidden></button>
 </div>
 <div class="editarea">
@@ -89,9 +115,10 @@
 <div class="under row">
 <span id="hint"></span>
 </div>
-</main>
-<footer class="wrap row"><span class="row privacy">:shield:<span data-i="离线处理，文字不会上传或自动保存|Offline · No uploads or autosave"></span></span>
-<span class="version">LXTextMend　v@@VER@@</span></footer>
+<footer class="row">
+<span data-i="不上传、不会自动保存原文|Your text is never uploaded or saved automatically."></span>
+<span class="version">LXTextMend · v@@VER@@</span></footer>
+</main></div>
 <dialog id="modal" aria-labelledby="dialogTitle">
 <div class="dialoghead row"><h2 id="dialogTitle"></h2><button class="icon" id="close" data-label="关闭|Close">:close:</button></div>
 <div class="dialogbody" id="dialogBody"></div>

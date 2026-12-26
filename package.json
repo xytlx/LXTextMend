@@ -1,11 +1,13 @@
 {
   "name": "lxtextmend",
   "private": true,
-  "version": "0.1.2",
-  "description": "Offline text cleanup with reversible whitespace edits",
+  "version": "0.2.0",
+  "description": "Repair pasted paragraphs and line breaks without losing the original text.",
   "type": "module",
   "license": "MIT",
-  "engines": {"node": ">=20"},
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "test": "node --test",
     "build": "node scripts/build.mjs",

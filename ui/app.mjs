@@ -8,7 +8,20 @@ const apple=/Mac|iPad|iPhone/.test(navigator.platform);
 const key=apple?'⌘':'Ctrl';
 $('ctrl').textContent=key;
 const limit=200000;
-let en=false,mode='text',dark=matchMedia('(prefers-color-scheme:dark)').matches;
+const lxKey='LXTextMend.language';
+function firstLanguage() {
+  try { return localStorage.getItem(lxKey)==='zh-CN'?'zh-CN':'en' } catch { return 'en' }
+}
+function rememberLanguage(code) {
+  try { localStorage.setItem(lxKey,code) } catch { /* Storage is optional, including for local files. */ }
+}
+function updateSwitch(english) {
+  document.documentElement.lang=english?'en':'zh-CN';
+  document.getElementById('en').setAttribute('aria-pressed',String(english));
+  document.getElementById('zh').setAttribute('aria-pressed',String(!english));
+  document.querySelector('.lx-languages').setAttribute('aria-label',english?'Language':'语言');
+}
+let en=firstLanguage()==='en',mode='text',dark=matchMedia('(prefers-color-scheme:dark)').matches;
 let opts=defaults(mode), ignored=new Set(), plan, source='',page=0;
 let history=[], revision=0, typingUntil=0, clearTimer;
 const pageSize=12;
@@ -43,8 +56,7 @@ function translate(){
   const label=L(...n.dataset.label.split('|'));
   n.setAttribute('aria-label',label);if(n.nodeName==='BUTTON')n.title=label;
  });
- $('language').lastElementChild.textContent=L('EN','中文');
- $('language').setAttribute('aria-label',L('English','切换为中文'));
+ updateSwitch(en);
  setTheme();
 }
 function notice(text='',error=false){
@@ -63,7 +75,7 @@ function saveState(){
 function count(value){
  const chars=value.length<=limit?Array.from(value).length:value.length;
  const lines=value?value.split('\n').length:0;
- return L(chars.toLocaleString()+' 字符 · '+lines+' 行',chars.toLocaleString()+' chars · '+lines+' lines');
+ return L(chars.toLocaleString()+' 字符 · '+lines+' 行',chars.toLocaleString()+(chars===1?' char · ':' chars · ')+lines+(lines===1?' line':' lines'));
 }
 function display(){
  const tooLong=source.length>limit;
@@ -154,7 +166,11 @@ for(const b of modes)b.onclick=()=>{
  saveState();mode=b.value;opts=defaults(mode);refresh();
 };
 $('reset').onclick=()=>{saveState();opts=defaults(mode);refresh();$('options').focus()};
-$('language').onclick=()=>{en=!en;translate();notice();display()};
+for(const id of ['en','zh']) $(id).onclick=()=>{
+ en=id==='en';
+ rememberLanguage(en?'en':'zh-CN');
+ translate();notice();display();
+};
 $('theme').onclick=()=>{dark=!dark;setTheme()};
 $('copy').onclick=async()=>{
  const text=output.value;

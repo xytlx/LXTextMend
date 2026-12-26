@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2240%22%20viewBox%3D%220%200%2040%2040%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22%2300796c%22%2F%3E%3Cpath%20fill%3D%22%236cdfc4%22%20d%3D%22M9%2027V13l21-5-8%2021-6-4-4%207z%22%2F%3E%3Cpath%20d%3D%22m7%2015%2025-8-18%2013zM16%2022%2032%207l-8%2024z%22%20fill%3D%22white%22%2F%3E%3Cpath%20d%3D%22m14%2020-2%2012%204-10L32%207z%22%20fill%3D%22%2335c0ab%22%2F%3E%3C%2Fsvg%3E">
-<title>LXTextMend · 文本排版修复器</title>
+<title>LXTextMend · Text cleaner</title>
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:light;--bg:#f5f8f9;--card:#fff;--ink:#152e38;--sub:#526775;--rule:#dce5e8;--bar:#e9eff1;--wash:#ebf8f4;--mint:#007568;--button:#007567;--hover:#005f55;--focus:#075fc1;--weak:#778993;--muted:#f8fafb;--shadow:0 3px 12px #233e4d06,0 1px 2px #233e4d06}
-:root[data-theme=dark]{color-scheme:dark;--bg:#102025;--card:#192d33;--ink:#f1f9fa;--sub:#bacdd1;--rule:#324d55;--bar:#22393e;--wash:#173f3b;--mint:#7ce2cd;--button:#00776b;--hover:#006358;--focus:#87caff;--weak:#94adb2;--muted:#16292e;--shadow:none}
+:root{color-scheme:light;--bg:#e3e5db;--paper:#f8f8f1;--card:#fffefa;--ink:#17382e;--sub:#52665d;--rule:#d7ded2;--bar:#e8eee6;--wash:#ecf5e9;--mint:#146045;--button:#13563f;--hover:#0c4132;--focus:#1462aa;--weak:#7e9186;--muted:#f7f8f0;--shadow:0 2px 5px #15341e05}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f201d;--paper:#142824;--card:#1a332d;--ink:#f1f9f5;--sub:#bbcec3;--rule:#345349;--bar:#264237;--wash:#224638;--mint:#99e2c0;--button:#0b7354;--hover:#146551;--focus:#80cdff;--weak:#9fb6ad;--muted:#1d3930;--shadow:none;--langBg:#28483e;--langText:#cbdfd5;--langSelect:#497963;--langActive:#fff}
 html{font:100%/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
 body,h1,h2,h3,p{margin:0}
 body{min-height:100vh}
@@ -51,7 +51,7 @@ h1{font-weight:720;line-height:1.3;letter-spacing:-.02em;font-size:clamp(1.85rem
 .modes button{color:var(--sub);padding:8px 18px;font-size:.94rem;font-weight:550;min-height:40px}
 .modes button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 4px #1534421c;color:var(--mint);font-weight:650}
 .modes button[aria-pressed=false]:hover{color:var(--ink)}
-#options{padding-inline:12px;color:var(--ink)}
+#options{padding-inline:12px}
 #dot{height:8px;width:8px;border-radius:50%;background:var(--mint)}
 .work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;position:relative}
 .panel{border:1px solid var(--rule);box-shadow:var(--shadow);border-radius:18px;background:var(--card);min-width:0;display:flex;flex-direction:column}
@@ -156,35 +156,141 @@ body:has(dialog[open]){overflow:hidden}
 .note.floating{position:fixed;z-index:3;top:10px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(90vw,44rem);margin:0;box-shadow:0 2px 15px #102c3a1c;pointer-events:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(forced-colors:active){button,.modes button[aria-pressed=true]{border:1px solid ButtonText}.modes button[aria-pressed=true]{text-decoration:underline}}
+
+.lx-languages{display:inline-flex;align-items:center;gap:3px;max-width:100%;padding:3px;border-radius:10px;background:var(--langBg,#e9efed);border:1px solid var(--langLine,transparent)}
+.lx-languages button:is(#en,#zh){box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-width:0;min-height:31px;height:auto;width:auto;cursor:pointer;line-height:1.4;font-size:13px;letter-spacing:0;font-weight:600;border-radius:7px;color:var(--langText,#34564c);background:none;border:1px solid transparent;box-shadow:none;padding:5px 11px;transition:background-color .15s}
+.lx-languages button:is(#en,#zh):hover{background:color-mix(in srgb,var(--langText,#34564c) 9%, transparent)}
+.lx-languages button:is(#en,#zh)[aria-pressed=true]{color:var(--langActive,#134535);background:var(--langSelect,white);box-shadow:0 1px 4px #122f371c,0 0 0 1px #122f3709}
+.lx-languages button:is(#en,#zh):focus-visible{outline:3px solid var(--langFocus,#357dc6);outline-offset:2px}
+@media(forced-colors:active){.lx-languages button:is(#en,#zh)[aria-pressed=true]{border-color:ButtonText;text-decoration:underline}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+body{background:radial-gradient(ellipse at 15% 100%,#1d5e4332,transparent 61%),radial-gradient(ellipse at right top,#ffe4ac33,transparent 43%);padding:clamp(12px,3.2vh,42px) clamp(12px,3.6vw,68px)}
+.station{margin:auto;display:grid;grid-template-columns:clamp(226px,18vw,280px) minmax(0,1fr);max-width:1620px;min-height:calc(100dvh - clamp(24px,6.4vh,84px));background:var(--paper);border-radius:22px;box-shadow:0 21px 64px #28493620,0 3px 12px #22382c0c;overflow:hidden}
+.modebar{min-width:0;display:flex;flex-direction:column;padding:30px 20px 0;background:linear-gradient(160deg,#15473a,#113c34 65%);color:#f1f9e9;--focus:#f6d690}
+.brand{padding:0 7px;gap:11px;font-size:clamp(18px,1.51vw,23px);letter-spacing:-.65px}
+.brand svg{width:36px;height:36px;border-radius:10px;box-shadow:0 0 0 1px #78cbb77a,0 4px 14px #032f23}
+.rail-title,.kicker{text-transform:uppercase;font:650 11px/1.5 'Segoe UI',sans-serif;letter-spacing:.15em}
+.rail-title{color:#b0d2c0;margin:46px 10px 14px}
+.modebar .modes{background:none;display:flex;align-items:stretch;flex-direction:column;gap:9px;padding:0}
+.modebar .modes button{display:flex;text-align:left;align-items:center;justify-content:start;padding:14px 12px;gap:12px;border-radius:10px;color:#fcfff7;font-weight:500;white-space:normal}
+.modebar .modes button[aria-pressed=false]:hover,.modebar .settings button:hover{color:white;background:#ffffff14}
+.modebar .modes button[aria-pressed=true]{color:#123e2d;background:#e1f0c8;box-shadow:0 4px 12px #0b2d2033}
+.modebar .modes svg{width:21px;height:21px}
+.modebar .modes b{display:block;font-size:15px;font-weight:600}
+.modebar .modes small{display:block;color:#b3d2c2;font-size:12px;font-weight:400;line-height:1.4;margin-top:3px}
+.modebar .modes [aria-pressed=true] small{color:#3b5848}
+.modebar .settings{padding-top:12px;margin-top:18px;border-top:1px solid #fff3;display:flex;align-items:center;gap:0}
+.modebar .settings button{color:#e9f6e8;font-size:14px;font-weight:550}
+#reset{color:#edda94}
+#dot{background:#e4c567}
+.rail-end{margin:auto -20px 0}
+.valley{display:block;width:100%;height:auto}
+.modebar .privacy{color:#d0e2d3;font-weight:500;background:#113c34;justify-content:center;font-size:.85rem;padding:4px 6px 25px;margin-top:-1px}
+.modebar .privacy svg{color:#adddb7}
+.workspace{min-width:0;padding:0 clamp(24px,2.8vw,48px);display:flex;flex-direction:column}
+.workspace .head{padding:18px 0 14px;border-bottom:1px solid var(--rule)}
+.kicker{color:var(--mint);display:flex;gap:12px;align-items:center}
+.kicker:before{content:"";width:22px;height:2px;background:currentColor}
+.actions{gap:7px}
+.heading{margin:clamp(18px,3.4vh,44px) 0 clamp(22px,3.6vh,48px)}
+.heading h1{font:normal clamp(36px,3.2vw,55px)/1.09 Georgia,'Songti SC',serif;letter-spacing:-.035em}
+:lang(zh) .heading h1{font:650 clamp(28px,2.3vw,40px)/1.3 'Microsoft YaHei UI',sans-serif;letter-spacing:.01em}
+.heading p{font-size:.96rem;margin-top:10px}
+.heading .soft{border:1px solid var(--rule);font-size:14px;background:var(--card);border-radius:10px}
+.work{flex:1;gap:20px}
+.panel{border-radius:15px;box-shadow:0 4px 10px #132c1d04;transition:border-color .2s,box-shadow .2s}
+.panel:focus-within{border-color:var(--mint);box-shadow:0 0 0 3px #30876b12}
+.panel h2{font-size:1rem;font-weight:625}
+.panel .bar{min-height:65px;padding:8px 16px}
+#right .bar{background:var(--wash);border-radius:14px 14px 0 0}
+#right h2 svg{width:19px}
+.panel .foot{min-height:64px;padding:9px 16px}
+.editarea{min-height:clamp(230px,32vh,420px)}
+textarea{font:1.08rem/1.95 Georgia,'Microsoft YaHei UI',serif;padding:20px 24px}
+textarea::selection{background:#a8cf95;color:#1b442e}
+#paste{border:1px solid #113e32;border-radius:10px;box-shadow:0 5px 12px #143e2e18;font-size:15px}
+.bridge{width:36px;height:36px;color:var(--mint);background:var(--paper)}
+.count{font-size:13px;font-variant-numeric:tabular-nums}
+.plane{width:168px;transform:rotate(-4deg);filter:drop-shadow(0 8px 4px #0b684514)}
+#hint{color:var(--sub)}
+.workspace footer{font-size:12.5px;color:var(--sub);padding:13px 0 18px;border-top:1px solid var(--rule);margin-top:18px;justify-content:space-between}
+@media(max-height:780px) and (min-width:1101px){
+ .modebar{padding-top:22px}.rail-title{margin-top:30px}.modebar .modes button{padding-block:11px}.heading{margin:19px 0}.workspace .head{min-height:60px;padding:10px 0}.heading h1{font-size:36px}.heading p{margin-top:5px}
+ .rail-end .valley{max-height:21vh;object-fit:cover;object-position:center bottom}.workspace footer{margin-top:12px}
+}
+@media(max-width:1100px){
+ body{padding:0}.station{display:flex;flex-direction:column;min-height:100vh;border-radius:0}
+ .modebar{flex-direction:row;align-items:center;gap:14px;padding:12px 18px;flex-wrap:wrap}
+ .rail-title,.rail-end,.modebar .modes small{display:none}
+ .modebar .modes{flex-direction:row;width:auto;gap:4px;flex-wrap:wrap}
+ .modebar .modes button{flex:auto;gap:7px;padding:9px 11px;min-width:0}
+ .modebar .modes b{font-size:14px}
+ .modebar .settings{margin:0 0 0 auto;padding:0;width:auto;border:0}
+ .workspace{flex:1;padding-inline:20px}.workspace .head{min-height:58px;padding:8px 0}.heading{margin:18px 0}
+}
+@media(max-width:770px){
+ .heading>div{display:block}.kicker{display:none}.workspace .head{justify-content:flex-end}.work{gap:12px}
+ .modebar{gap:8px}.brand{order:0}.modebar .modes{order:2;width:100%}.modebar .settings{order:1}
+ .modebar .modes button{justify-content:center}.workspace{padding-inline:12px}.actions{gap:0}
+ .panel .bar,.panel .foot{padding:7px 10px;min-height:54px}.editarea{min-height:240px}
+}
+@media(max-width:480px){.modebar{padding:8px}.modebar .modes button{padding:6px 3px}.heading h1{font-size:30px}.modebar .modes button svg{display:none}}
 </style>
 </head>
-<body>
+<body data-workspace="draft">
 <a href="#input" class="skip" data-i="跳到原文|Skip to original"></a>
-<header class="top"><div class="wrap head">
-<div class="brand"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#00796c"/><path fill="#6cdfc4" d="M9 27V13l21-5-8 21-6-4-4 7z"/><path d="m7 15 25-8-18 13zM16 22 32 7l-8 24z" fill="white"/><path d="m14 20-2 12 4-10L32 7z" fill="#35c0ab"/></svg><span>Paste<span>Pure</span></span></div>
+<div class="station">
+<aside class="modebar" aria-label="Cleanup mode" data-label="修复模式|Cleanup mode">
+<div class="brand"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#00796c"/><path fill="#6cdfc4" d="M9 27V13l21-5-8 21-6-4-4 7z"/><path d="m7 15 25-8-18 13zM16 22 32 7l-8 24z" fill="white"/><path d="m14 20-2 12 4-10L32 7z" fill="#35c0ab"/></svg><span>LXTextMend</span></div>
+<div class="rail-title" data-i="修复模式|Cleanup mode"></div>
+<div class="modes" role="group" data-label="选择修复模式|Choose a cleanup mode">
+<button value="text" aria-pressed="true"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 10h12M4 15h16M4 20h9"/></svg><span><b data-i="日常文本|Everyday"></b><small data-i="空格与段落|Spaces and paragraphs"></small></span></button>
+<button value="pdf" aria-pressed="false"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg><span><b data-i="PDF 段落|PDF text"></b><small data-i="修复意外换行|Join wrapped lines"></small></span></button>
+<button value="code" aria-pressed="false"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span><b data-i="代码缩进|Code"></b><small data-i="保留相对缩进|Keep relative indents"></small></span></button>
+</div>
+<div class="settings">
+<button id="options" aria-haspopup="dialog"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 0-4 0 2 2 0 1 0 4 0M17 17a2 2 0 1 0-4 0 2 2 0 1 0 4 0"/></svg><span data-i="修复选项|Options"></span><span id="dot" hidden></span></button>
+<button id="reset" hidden data-i="恢复默认|Reset"></button>
+</div>
+<div class="rail-end">
+<svg class="valley" viewBox="0 0 280 224" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <linearGradient id="haze" x1="0" x2="0.14" y1="0" y2="1"><stop stop-color="#123b33" stop-opacity="0"/><stop offset=".8" stop-color="#a2caa4"/></linearGradient>
+ <linearGradient id="ridge" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#397661"/><stop offset="1" stop-color="#1a5046"/></linearGradient>
+ <linearGradient id="sun" x2=".1" y2="1"><stop stop-color="#ffedbd"/><stop offset="1" stop-color="#f6aa62"/></linearGradient>
+ <g id="fir"><path d="m0 0 6 17H3l6 12H5l8 18h-26l8-18h-4l6-12h-3Z"/><path d="M-1 41H1V58H-1Z"/></g>
+ </defs>
+ <path fill="url(#haze)" d="M0 0h280v180H0z"/>
+ <circle cx="187" cy="99" r="36" fill="url(#sun)"/>
+ <path fill="#fcedcb" opacity=".7" d="M40 94h63l-30-1-5-1-5 1zm86-10h94l-30-2-4 1zm65 17h70l-34-2-5 1z"/>
+ <path d="m0 111 25 3 20-8 19 3 29-12 19 3 20 9 26 4 16 10 43-11 30 6 17-20 16-4v112H0Z" fill="#8fb69c"/>
+ <path d="m0 84 18 4 24 17 39 17 24 3 35 21 32-5 45-17 24-4 39-27v108H0Z" fill="#60987d"/>
+ <path d="m0 105 22 7 32 18 34 7 34 14 36 5 54-25 26-4 42-20v104H0Z" fill="url(#ridge)"/>
+ <path d="M0 189q58-38 150-30c37-9 74-1 130-37v102H0Z" fill="#1b5448"/>
+ <path d="M149 156c57 12-30 8-20 13 10 6 72-1 51 12s-53 17-43 37h-36c21-27 80-35 71-38-9-4-51 1-53-8s65-9 30-16Z" fill="#bfdeb1"/>
+ <g fill="#173f37">
+ <use href="#fir" transform="translate(222 126) scale(.6)"/><use href="#fir" transform="translate(233 125) scale(.85)"/><use href="#fir" transform="translate(252 106) scale(1.1)"/><use href="#fir" transform="translate(267 96) scale(1.3)"/>
+ <use href="#fir" transform="translate(62 136) scale(.65)"/><use href="#fir" transform="translate(45 112) scale(1.1)"/><use href="#fir" transform="translate(17 92) scale(1.35)"/>
+ </g>
+ <path d="M0 139q35 16 62 30t48 18q59 18 170-45v82H0Z" fill="#113c34"/>
+ <path d="M0 149q33 24 68 33t36 10q-46 1-104-28zm280 13q-43 12-69 28 41-16 69-15z" fill="#23594a"/>
+ <path d="M66 72q5-2 9 1 3-5 9-5m-2-8q4-1 7 1 2-4 6-5M106 76q5-2 9 1 3-5 9-5" stroke="#d2e9ca" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
+<span class="row privacy"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2q4 3 9 3 0 13-9 17Q3 18 3 5q5 0 9-3ZM8 12l3 3 5-6"/></svg><span data-i="仅在本机处理|Offline processing"></span></span>
+</div></aside>
+<main class="workspace">
+<header class="head">
+<div class="kicker" data-i="排版工作台|Writing desk"></div>
 <div class="row actions">
-<button id="help" class="quiet" data-label="使用帮助|Help"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 0 1 6 0c0 2.6-3 2.5-3 5M12 17h.01"/></svg><span data-i="使用帮助|Help"></span></button>
-<span class="divider"></span>
-<button id="language" class="quiet" aria-label="English"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2q-8 10 0 20 8-10 0-20Z"/></svg><span>EN</span></button>
-<button id="theme" class="icon"></button>
+<button id="help" data-label="使用帮助|Help"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 0 1 6 0c0 2.6-3 2.5-3 5M12 17h.01"/></svg><span data-i="使用帮助|Help"></span></button>
+<button id="theme" class="icon"></button><div class="lx-languages" role="group" aria-label="Language" ><button type="button" id="en" lang="en" aria-pressed="true">English</button><button type="button" id="zh" lang="zh-CN" aria-pressed="false">简体中文</button></div>
 </div>
-</div></header>
-<main class="wrap">
+</header>
 <div class="heading">
-<div><h1 data-i="文本排版修复器|Text cleaner"></h1>
-<p data-i="粘贴文字，自动整理多余的空格、空行和断行。|Paste plain text to tidy spaces, blank lines and broken paragraphs."></p></div>
-<button id="sample" class="soft"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7L4 19q0 2 2 2h12q2 0 2-2l-6-9V3M7 15q3-2 5 0t5 0"/></svg><span data-i="试试示例|Try a sample"></span></button>
-</div>
-<div class="toolbar row">
-<div class="modes row" role="group" data-label="选择修复模式|Cleanup mode">
-<button value="text" aria-pressed="true"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 10h12M4 15h16M4 20h9"/></svg><span data-i="日常文本|Everyday"></span></button>
-<button value="pdf" aria-pressed="false"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg><span data-i="PDF 段落|PDF text"></span></button>
-<button value="code" aria-pressed="false"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span data-i="代码缩进|Code"></span></button>
-</div>
-<div class="row settings">
-<button id="reset" class="link" hidden data-i="恢复默认|Reset"></button>
-<button id="options" class="quiet" aria-haspopup="dialog"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 0-4 0 2 2 0 1 0 4 0M17 17a2 2 0 1 0-4 0 2 2 0 1 0 4 0"/></svg><span data-i="修复选项|Options"></span><span id="dot" hidden></span></button>
-</div></div>
+<div><h1 data-i="文本排版修复|Clean up text"></h1>
+<p data-i="在左侧输入原文，核对排版后再复制。|Paste text on the left and review the changes before copying."></p></div>
+<button id="sample" class="soft"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7L4 19q0 2 2 2h12q2 0 2-2l-6-9V3M7 15q3-2 5 0t5 0"/></svg><span data-i="试试示例|Try a sample"></span></button></div>
 <div class="work">
 <section class="panel" id="left">
 <div class="bar">
@@ -209,7 +315,7 @@ body:has(dialog[open]){overflow:hidden}
 <div class="bridge" aria-hidden="true"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div>
 <section class="panel" id="right">
 <div class="bar">
-<h2><label for="result"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM19 2v6m-3-3h6M19 17v4m-2-2h4"/></svg><span data-i="修复结果|Result"></span></label></h2>
+<h2><label for="result"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM19 2v6m-3-3h6M19 17v4m-2-2h4"/></svg><span data-i="修复结果|Clean copy"></span></label></h2>
 <button class="link" id="changes" aria-haspopup="dialog" hidden></button>
 </div>
 <div class="editarea">
@@ -239,9 +345,10 @@ body:has(dialog[open]){overflow:hidden}
 <div class="under row">
 <span id="hint"></span>
 </div>
-</main>
-<footer class="wrap row"><span class="row privacy"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2q4 3 9 3 0 13-9 17Q3 18 3 5q5 0 9-3ZM8 12l3 3 5-6"/></svg><span data-i="离线处理，文字不会上传或自动保存|Offline · No uploads or autosave"></span></span>
-<span class="version">LXTextMend　v0.1.2</span></footer>
+<footer class="row">
+<span data-i="不上传、不会自动保存原文|Your text is never uploaded or saved automatically."></span>
+<span class="version">LXTextMend · v0.2.0</span></footer>
+</main></div>
 <dialog id="modal" aria-labelledby="dialogTitle">
 <div class="dialoghead row"><h2 id="dialogTitle"></h2><button class="icon" id="close" data-label="关闭|Close"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
 <div class="dialogbody" id="dialogBody"></div>
@@ -400,7 +507,20 @@ const apple=/Mac|iPad|iPhone/.test(navigator.platform);
 const key=apple?'⌘':'Ctrl';
 $('ctrl').textContent=key;
 const limit=200000;
-let en=false,mode='text',dark=matchMedia('(prefers-color-scheme:dark)').matches;
+const lxKey='LXTextMend.language';
+function firstLanguage() {
+  try { return localStorage.getItem(lxKey)==='zh-CN'?'zh-CN':'en' } catch { return 'en' }
+}
+function rememberLanguage(code) {
+  try { localStorage.setItem(lxKey,code) } catch { /* Storage is optional, including for local files. */ }
+}
+function updateSwitch(english) {
+  document.documentElement.lang=english?'en':'zh-CN';
+  document.getElementById('en').setAttribute('aria-pressed',String(english));
+  document.getElementById('zh').setAttribute('aria-pressed',String(!english));
+  document.querySelector('.lx-languages').setAttribute('aria-label',english?'Language':'语言');
+}
+let en=firstLanguage()==='en',mode='text',dark=matchMedia('(prefers-color-scheme:dark)').matches;
 let opts=defaults(mode), ignored=new Set(), plan, source='',page=0;
 let history=[], revision=0, typingUntil=0, clearTimer;
 const pageSize=12;
@@ -435,8 +555,7 @@ function translate(){
   const label=L(...n.dataset.label.split('|'));
   n.setAttribute('aria-label',label);if(n.nodeName==='BUTTON')n.title=label;
  });
- $('language').lastElementChild.textContent=L('EN','中文');
- $('language').setAttribute('aria-label',L('English','切换为中文'));
+ updateSwitch(en);
  setTheme();
 }
 function notice(text='',error=false){
@@ -455,7 +574,7 @@ function saveState(){
 function count(value){
  const chars=value.length<=limit?Array.from(value).length:value.length;
  const lines=value?value.split('\n').length:0;
- return L(chars.toLocaleString()+' 字符 · '+lines+' 行',chars.toLocaleString()+' chars · '+lines+' lines');
+ return L(chars.toLocaleString()+' 字符 · '+lines+' 行',chars.toLocaleString()+(chars===1?' char · ':' chars · ')+lines+(lines===1?' line':' lines'));
 }
 function display(){
  const tooLong=source.length>limit;
@@ -546,7 +665,11 @@ for(const b of modes)b.onclick=()=>{
  saveState();mode=b.value;opts=defaults(mode);refresh();
 };
 $('reset').onclick=()=>{saveState();opts=defaults(mode);refresh();$('options').focus()};
-$('language').onclick=()=>{en=!en;translate();notice();display()};
+for(const id of ['en','zh']) $(id).onclick=()=>{
+ en=id==='en';
+ rememberLanguage(en?'en':'zh-CN');
+ translate();notice();display();
+};
 $('theme').onclick=()=>{dark=!dark;setTheme()};
 $('copy').onclick=async()=>{
  const text=output.value;

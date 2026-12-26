@@ -24,9 +24,9 @@ produce('extension/index.html',page.replace('@@CSP@@','').replace('@@CSS@@','<li
 produce('extension/app.js',script);
 produce('extension/style.css',css);
 produce('extension/manifest.json',JSON.stringify({
- manifest_version:3,name:'LXTextMend · 文本排版修复器',version,
- description:'粘贴文字，离线修复空格、断行和缩进。Review and restore individual text edits offline.',
- action:{default_title:'打开 LXTextMend'},
+ manifest_version:3,name:'LXTextMend – Text cleaner',version,
+ description:'Fix spacing, line breaks and indentation in pasted text. Review or restore individual edits offline.',
+ action:{default_title:'Open LXTextMend'},
  icons:Object.fromEntries([16,32,48,128].map(n=>[n,'icon-'+n+'.png'])),
  background:{service_worker:'open.js'},
  content_security_policy:{extension_pages:"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"}

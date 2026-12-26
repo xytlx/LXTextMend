@@ -1,38 +1,29 @@
-# LXTextMend · 文本排版修复器
+# LXTextMend
 
-> [权利与来源](RIGHTS.md) · [下载最新版](https://github.com/xytlx/LXTextMend/releases/latest)　原项目名为 PastePure，0.1.1 版名为 XytlxTextMend，自 0.1.2 起改用 LXTextMend。保留原有版权署名和历史版本以便追溯。
+Repair pasted paragraphs and line breaks without losing the original text.
 
+[**Download LXTextMend.html**](https://github.com/xytlx/LXTextMend/releases/latest/download/LXTextMend.html) · [All downloads](https://github.com/xytlx/LXTextMend/releases/latest) · [Chinese guide](README.zh-CN.md)
 
-把从网页、聊天窗口或 PDF 复制的文字整理成便于继续编辑的纯文本。中文 / English，可离线使用。开源协议为 MIT。
+![The LXTextMend workspace using demonstration data](docs/preview.png)
 
-[English](docs/English.md) · [可选浏览器扩展](docs/extension.md) · [测试和构建](docs/testing.md) · [更新记录](CHANGELOG.md)
+## Getting started
 
-## 第一次使用
+Save **LXTextMend.html** and open it in a recent desktop version of Edge or Chrome. The source ZIP is for developers. The interface starts in English. Switch to Simplified Chinese in the app. If local preference storage is unavailable, the switch works for the current session.
 
-1. 只需保存 **[LXTextMend.html](LXTextMend.html)**，双击后用 Edge 或 Chrome 打开。若在 GitHub 看到网页代码，请先点下载原文件。无需下载源码包或安装开发工具。
-2. 点 **试试示例**，或在原文框按 **Ctrl + V** 粘贴文字。在 Mac 上用 **⌘ + V**。原文保留在左侧，右侧自动展示结果。窄窗口下结果在下方。
-3. 核对文字后点 **复制结果**，粘贴到 Word、记事本等应用。点下载图标可以另存 UTF-8 文本副本。
+1. Choose **Try a sample**, or paste your own text into **Original**. The cleaned copy appears beside it.
+2. Select **Everyday** for spacing and paragraphs. Use **PDF text** for lines copied from a document, or **Code** to remove only shared indentation.
+3. Open **Options** to control the individual rules. Select **Review edits** to restore a specific change. Copy the result or download a UTF-8 text file.
 
-![使用示例](docs/demo.png)
+Changing a mode or an option recalculates the suggestions. Undo restores recent changes. If clipboard access is unavailable, use the keyboard shortcuts for paste and copy. Import one UTF-8 or BOM-marked UTF-16 TXT file at a time, up to 200,000 UTF-16 code units. Output uses LF and a UTF-8 byte order mark.
 
-## 选一个合适的模式
+PDF cleanup works on copied text, without opening PDFs or recognizing scans. Inspect headings, tables and code before using the result. No text is uploaded. Edits remain in memory until the page reloads. The optional extension opens a local tab and requires no page or clipboard permissions at installation.
 
-| 模式 | 适合 | 需要注意 |
-|---|---|---|
-| 日常文本 | 聊天、网页、邮件 | 整理普通空格和多余空行，遇到逗号或顿号才尝试接行 |
-| PDF 段落 | 从文档复制出来、每行都被切断的正文 | 也会连接未结束的句子并去掉中文间隔。请检查小标题、诗句、数字、公式和中英文交界 |
-| 代码缩进 | AI 窗口或终端里的代码、命令 | 只移除各非空行开头完全相同的空格或制表符，保留行尾空格、相对层级和原有换行 |
+## Browser extension
 
-- **只想改空格**。点「修复选项」，取消「合并断行」等不需要的规则。
-- **有一处改错了**。点「查看修改」，找到对应行，选「保留原样」。再次点击可恢复这项修复。改动原文、切换模式或选项会重新计算，覆盖先前的逐项选择。
-- **想退回去**。点「撤销」可退回最近操作，包括清空和换示例。最多保留 16 次状态，长文本可能更少。当前页刷新后丢弃这些记录。
-- **浏览器不允许粘贴或复制**。点击原文框按 Ctrl + V。复制失败时结果会被选中，按 Ctrl + C 即可。触屏设备可长按操作。
-- **导入文件**。可拖入一个 TXT，支持 UTF-8 与带字节顺序标记的 UTF-16。旧编码可先用记事本打开，再复制文字。超过约 20 万个普通字符请分段，部分字符如表情占两个位置。结果按 LF 换行，下载采用带 BOM 的 UTF-8。
+Download [LXTextMend-Extension.zip](https://github.com/xytlx/LXTextMend/releases/latest/download/LXTextMend-Extension.zip) and extract it. In the browser extension settings, enable developer mode, choose **Load unpacked**, and select the folder containing `manifest.json`. Remove the extension from the same settings page. Managed browsers may restrict this option.
 
-## 本地处理与限制
+## Verification and support
 
-应用不需要账号，不访问网络，不存储历史到磁盘，不后台监听剪贴板。点击粘贴按钮可能触发浏览器的读取权限提示，可改用键盘。清空允许撤销。剪贴板、下载副本和浏览器会话由设备自行管理。
+The latest release provides the downloadable files and SHA256SUMS.txt. Keep the old version and export important data before upgrading. Check the new copy before retiring the previous one. For bug reports, include a small synthetic example and the app version. Never post private files or credentials.
 
-这里用可检查的文本规则处理空白，不改写字词，不运行粘贴内容。无法识别图片、直接解析 PDF、保留字体或恢复已经丢失的字符。识别列表、引号、链接和代码的规则并不完备。处理命令、程序、表格前先保留原文并核对结果。对缩进有绝对要求的文件，连共同缩进也不宜删。
-
-欢迎用虚构或脱敏片段提供原文、预期结果、模式和浏览器信息。不要在公开反馈中粘贴个人文稿、口令或私人路径。
+[Build and test](docs/verification.md) · [Release notes](CHANGELOG.md) · [Rights and credits](RIGHTS.md) · [MIT license](LICENSE)
