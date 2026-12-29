@@ -8,7 +8,7 @@
 <title>LXTextMend · Text cleaner</title>
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:light;--bg:#e3e5db;--paper:#f8f8f1;--card:#fffefa;--ink:#17382e;--sub:#52665d;--rule:#d7ded2;--bar:#e8eee6;--wash:#ecf5e9;--mint:#146045;--button:#13563f;--hover:#0c4132;--focus:#1462aa;--weak:#7e9186;--muted:#f7f8f0;--shadow:0 2px 5px #15341e05}
+:root{color-scheme:light;--bg:#e1e5e9;--paper:#f5f7fa;--card:#fdfefe;--ink:#17382e;--sub:#52665d;--rule:#d8dce2;--bar:#eaecf0;--wash:#eff3f8;--mint:#146045;--button:#13563f;--hover:#0c4132;--focus:#1462aa;--weak:#7e9186;--muted:#f5f8fa;--shadow:0 2px 5px #15341e05}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0f201d;--paper:#142824;--card:#1a332d;--ink:#f1f9f5;--sub:#bbcec3;--rule:#345349;--bar:#264237;--wash:#224638;--mint:#99e2c0;--button:#0b7354;--hover:#146551;--focus:#80cdff;--weak:#9fb6ad;--muted:#1d3930;--shadow:none;--langBg:#28483e;--langText:#cbdfd5;--langSelect:#497963;--langActive:#fff}
 html{font:100%/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
 body,h1,h2,h3,p{margin:0}
@@ -83,8 +83,8 @@ kbd{font:500 .84rem "Segoe UI",sans-serif;border:1px solid var(--rule);border-bo
 #hint{max-width:100%;overflow-wrap:anywhere}
 .note{color:var(--mint);font-weight:600;overflow-wrap:anywhere;font-size:.93rem}
 .note.filled{margin-top:14px;padding:10px 14px;background:var(--wash);border-radius:9px}
-.note.error{color:#943d0d;background:#fff0db}
-:root[data-theme=dark] .note.error{color:#ffdfb1;background:#502f20}
+.note.error{color:#124ec7;background:#edf2fd}
+:root[data-theme=dark] .note.error{color:#d9e5fb;background:#24375b}
 footer.wrap{justify-content:space-between;color:var(--sub);border-top:1px solid var(--rule);padding:19px 0 calc(23px + env(safe-area-inset-bottom));font-size:.86rem;flex-wrap:wrap}
 .privacy{gap:7px}
 .privacy svg{color:var(--mint);width:18px}
@@ -109,7 +109,7 @@ body:has(dialog[open]){overflow:hidden}
 .change button{white-space:nowrap}
 .change code{font:1rem/1.8 "Segoe UI","Microsoft YaHei UI",sans-serif;white-space:pre-wrap}
 .del,.ins{font-size:.9em;border-radius:4px;padding:2px 4px}
-.del{color:#8b361b;background:#ffebdf;text-decoration:line-through}
+.del{color:#6c25be;background:#e9effd;text-decoration:line-through}
 .ins{color:#006350;background:#ccf6e9}
 .kept .del{text-decoration:none}
 .kept .ins{text-decoration:line-through}
@@ -165,25 +165,25 @@ body:has(dialog[open]){overflow:hidden}
 @media(forced-colors:active){.lx-languages button:is(#en,#zh)[aria-pressed=true]{border-color:ButtonText;text-decoration:underline}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
-body{background:radial-gradient(ellipse at 15% 100%,#1d5e4332,transparent 61%),radial-gradient(ellipse at right top,#ffe4ac33,transparent 43%);padding:clamp(12px,3.2vh,42px) clamp(12px,3.6vw,68px)}
+body{background:radial-gradient(ellipse at 15% 100%,#1d5e4332,transparent 61%),radial-gradient(ellipse at right top,#b1f2f833,transparent 43%);padding:clamp(12px,3.2vh,42px) clamp(12px,3.6vw,68px)}
 .station{margin:auto;display:grid;grid-template-columns:clamp(226px,18vw,280px) minmax(0,1fr);max-width:1620px;min-height:calc(100dvh - clamp(24px,6.4vh,84px));background:var(--paper);border-radius:22px;box-shadow:0 21px 64px #28493620,0 3px 12px #22382c0c;overflow:hidden}
-.modebar{min-width:0;display:flex;flex-direction:column;padding:30px 20px 0;background:linear-gradient(160deg,#15473a,#113c34 65%);color:#f1f9e9;--focus:#f6d690}
+.modebar{min-width:0;display:flex;flex-direction:column;padding:30px 20px 0;background:linear-gradient(160deg,#15473a,#113c34 65%);color:#f3f7fb;--focus:#7fe9f3}
 .brand{padding:0 7px;gap:11px;font-size:clamp(18px,1.51vw,23px);letter-spacing:-.65px}
 .brand svg{width:36px;height:36px;border-radius:10px;box-shadow:0 0 0 1px #78cbb77a,0 4px 14px #032f23}
 .rail-title,.kicker{text-transform:uppercase;font:650 11px/1.5 'Segoe UI',sans-serif;letter-spacing:.15em}
 .rail-title{color:#b0d2c0;margin:46px 10px 14px}
 .modebar .modes{background:none;display:flex;align-items:stretch;flex-direction:column;gap:9px;padding:0}
-.modebar .modes button{display:flex;text-align:left;align-items:center;justify-content:start;padding:14px 12px;gap:12px;border-radius:10px;color:#fcfff7;font-weight:500;white-space:normal}
+.modebar .modes button{display:flex;text-align:left;align-items:center;justify-content:start;padding:14px 12px;gap:12px;border-radius:10px;color:#fdfefe;font-weight:500;white-space:normal}
 .modebar .modes button[aria-pressed=false]:hover,.modebar .settings button:hover{color:white;background:#ffffff14}
-.modebar .modes button[aria-pressed=true]{color:#123e2d;background:#e1f0c8;box-shadow:0 4px 12px #0b2d2033}
+.modebar .modes button[aria-pressed=true]{color:#123e2d;background:#d0f2e4;box-shadow:0 4px 12px #0b2d2033}
 .modebar .modes svg{width:21px;height:21px}
 .modebar .modes b{display:block;font-size:15px;font-weight:600}
 .modebar .modes small{display:block;color:#b3d2c2;font-size:12px;font-weight:400;line-height:1.4;margin-top:3px}
 .modebar .modes [aria-pressed=true] small{color:#3b5848}
 .modebar .settings{padding-top:12px;margin-top:18px;border-top:1px solid #fff3;display:flex;align-items:center;gap:0}
 .modebar .settings button{color:#e9f6e8;font-size:14px;font-weight:550}
-#reset{color:#edda94}
-#dot{background:#e4c567}
+#reset{color:#9be7ee}
+#dot{background:#63d9e3}
 .rail-end{margin:auto -20px 0}
 .valley{display:block;width:100%;height:auto}
 .modebar .privacy{color:#d0e2d3;font-weight:500;background:#113c34;justify-content:center;font-size:.85rem;padding:4px 6px 25px;margin-top:-1px}
@@ -208,7 +208,7 @@ body{background:radial-gradient(ellipse at 15% 100%,#1d5e4332,transparent 61%),r
 .panel .foot{min-height:64px;padding:9px 16px}
 .editarea{min-height:clamp(230px,32vh,420px)}
 textarea{font:1.08rem/1.95 Georgia,'Microsoft YaHei UI',serif;padding:20px 24px}
-textarea::selection{background:#a8cf95;color:#1b442e}
+textarea::selection{background:#97d0b8;color:#1b442e}
 #paste{border:1px solid #113e32;border-radius:10px;box-shadow:0 5px 12px #143e2e18;font-size:15px}
 .bridge{width:36px;height:36px;color:var(--mint);background:var(--paper)}
 .count{font-size:13px;font-variant-numeric:tabular-nums}
@@ -258,24 +258,24 @@ textarea::selection{background:#a8cf95;color:#1b442e}
  <defs>
  <linearGradient id="haze" x1="0" x2="0.14" y1="0" y2="1"><stop stop-color="#123b33" stop-opacity="0"/><stop offset=".8" stop-color="#a2caa4"/></linearGradient>
  <linearGradient id="ridge" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#397661"/><stop offset="1" stop-color="#1a5046"/></linearGradient>
- <linearGradient id="sun" x2=".1" y2="1"><stop stop-color="#ffedbd"/><stop offset="1" stop-color="#f6aa62"/></linearGradient>
+ <linearGradient id="sun" x2=".1" y2="1"><stop stop-color="#caf6fa"/><stop offset="1" stop-color="#9dbaf6"/></linearGradient>
  <g id="fir"><path d="m0 0 6 17H3l6 12H5l8 18h-26l8-18h-4l6-12h-3Z"/><path d="M-1 41H1V58H-1Z"/></g>
  </defs>
  <path fill="url(#haze)" d="M0 0h280v180H0z"/>
  <circle cx="187" cy="99" r="36" fill="url(#sun)"/>
- <path fill="#fcedcb" opacity=".7" d="M40 94h63l-30-1-5-1-5 1zm86-10h94l-30-2-4 1zm65 17h70l-34-2-5 1z"/>
+ <path fill="#cbf6fa" opacity=".7" d="M40 94h63l-30-1-5-1-5 1zm86-10h94l-30-2-4 1zm65 17h70l-34-2-5 1z"/>
  <path d="m0 111 25 3 20-8 19 3 29-12 19 3 20 9 26 4 16 10 43-11 30 6 17-20 16-4v112H0Z" fill="#8fb69c"/>
  <path d="m0 84 18 4 24 17 39 17 24 3 35 21 32-5 45-17 24-4 39-27v108H0Z" fill="#60987d"/>
  <path d="m0 105 22 7 32 18 34 7 34 14 36 5 54-25 26-4 42-20v104H0Z" fill="url(#ridge)"/>
  <path d="M0 189q58-38 150-30c37-9 74-1 130-37v102H0Z" fill="#1b5448"/>
- <path d="M149 156c57 12-30 8-20 13 10 6 72-1 51 12s-53 17-43 37h-36c21-27 80-35 71-38-9-4-51 1-53-8s65-9 30-16Z" fill="#bfdeb1"/>
+ <path d="M149 156c57 12-30 8-20 13 10 6 72-1 51 12s-53 17-43 37h-36c21-27 80-35 71-38-9-4-51 1-53-8s65-9 30-16Z" fill="#b2dfcb"/>
  <g fill="#173f37">
  <use href="#fir" transform="translate(222 126) scale(.6)"/><use href="#fir" transform="translate(233 125) scale(.85)"/><use href="#fir" transform="translate(252 106) scale(1.1)"/><use href="#fir" transform="translate(267 96) scale(1.3)"/>
  <use href="#fir" transform="translate(62 136) scale(.65)"/><use href="#fir" transform="translate(45 112) scale(1.1)"/><use href="#fir" transform="translate(17 92) scale(1.35)"/>
  </g>
  <path d="M0 139q35 16 62 30t48 18q59 18 170-45v82H0Z" fill="#113c34"/>
  <path d="M0 149q33 24 68 33t36 10q-46 1-104-28zm280 13q-43 12-69 28 41-16 69-15z" fill="#23594a"/>
- <path d="M66 72q5-2 9 1 3-5 9-5m-2-8q4-1 7 1 2-4 6-5M106 76q5-2 9 1 3-5 9-5" stroke="#d2e9ca" stroke-width="1.6" stroke-linecap="round"/>
+ <path d="M66 72q5-2 9 1 3-5 9-5m-2-8q4-1 7 1 2-4 6-5M106 76q5-2 9 1 3-5 9-5" stroke="#cbeadc" stroke-width="1.6" stroke-linecap="round"/>
 </svg>
 <span class="row privacy"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2q4 3 9 3 0 13-9 17Q3 18 3 5q5 0 9-3ZM8 12l3 3 5-6"/></svg><span data-i="仅在本机处理|Offline processing"></span></span>
 </div></aside>
@@ -332,7 +332,7 @@ textarea::selection{background:#a8cf95;color:#1b442e}
 <path d="M89 61 161 12 108 80Z" fill="#50cbb1"/>
 <path d="m47 46 108-33" stroke="#bdeee1" stroke-width="2" stroke-linecap="round"/>
 <g fill="#13ac94"><path d="M62 10q1 10 10 11-9 1-10 11Q61 22 52 21q9-1 10-11M161 66q1.5 11 11 12-10 1-11 12-1-11-11-12 10-1 11-12"/><circle cx="177" cy="41" r="3"/></g>
-<path d="M32 44q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7M180 57q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7" fill="#edaf40"/>
+<path d="M32 44q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7M180 57q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7" fill="#9dbaf6"/>
 </svg>
 <p id="resultHint" data-i="修复后的文字会出现在这里|Your cleaned text will appear here"></p>
 </div></div>
@@ -347,7 +347,7 @@ textarea::selection{background:#a8cf95;color:#1b442e}
 </div>
 <footer class="row">
 <span data-i="不上传、不会自动保存原文|Your text is never uploaded or saved automatically."></span>
-<span class="version">LXTextMend · v0.2.0</span></footer>
+<span class="version">LXTextMend · v0.2.1</span></footer>
 </main></div>
 <dialog id="modal" aria-labelledby="dialogTitle">
 <div class="dialoghead row"><h2 id="dialogTitle"></h2><button class="icon" id="close" data-label="关闭|Close"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
@@ -828,4 +828,108 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -->
+<style>
+:where(a,button,input,select,textarea,summary,[tabindex],[contenteditable]):focus-visible{
+ outline:3px solid #2256ca!important;outline-offset:2px!important;box-shadow:0 0 0 3px #fff,0 0 0 6px #fff!important
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::after,*::before{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+dialog[data-lx-find][open]{display:block!important;position:fixed!important;inset:0!important;margin:auto!important;width:min(440px,90vw)!important;height:fit-content!important;max-height:88vh!important;box-sizing:border-box!important;padding:22px!important;border:1px solid #aac4ee!important;border-radius:18px!important;background:#fff!important;color:#142849!important;box-shadow:0 18px 68px #09163240!important;text-align:left!important;font:16px/1.5 system-ui,sans-serif!important;overflow:auto!important}
+dialog[data-lx-find]::backdrop{background:#07172b80!important}
+dialog[data-lx-find] strong{font-size:19px;color:#142849!important}
+dialog[data-lx-find] :is(input,button,small,div){position:static!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;letter-spacing:normal!important;text-transform:none!important;font:15px/1.4 system-ui,sans-serif!important;text-align:left!important;color:#142849!important}
+dialog[data-lx-find] input,dialog[data-lx-find] button{height:auto!important;background:#f1f6fd!important;margin:0!important;padding:8px 12px!important;min-height:36px!important;border-radius:8px!important;border:1px solid transparent!important;white-space:normal!important;overflow-wrap:anywhere!important;cursor:pointer!important}
+dialog[data-lx-find]>button{float:right!important;width:auto!important}
+dialog[data-lx-find] input{display:block!important;width:100%!important;margin:18px 0 10px!important;border-color:#6982ad!important;background:#fff!important;cursor:text!important}
+dialog[data-lx-find] input::placeholder{color:#4a6386!important}
+dialog[data-lx-find] div{display:block!important;max-height:38vh!important;margin:6px -6px!important;padding:6px!important;overflow:auto!important}
+dialog[data-lx-find] button[data-target]{display:block!important;width:100%!important;margin-bottom:6px!important}
+dialog[data-lx-find] button:is(:hover,:focus-visible){background:#173f8a!important;color:#fff!important}
+dialog[data-lx-find] small{display:block!important;font-size:13px!important;color:#455b7c!important}
+@media(forced-colors:active){:focus-visible{outline-color:Highlight!important}}
+</style><script>(function installControlFinder(){
+  const keys = 'button,a[href],input:not([type=hidden]),select,textarea,summary,[contenteditable=true],[tabindex],[role=button]';
+  let dlg;
+  function open(){
+    if(dlg || document.querySelector('dialog[open],[aria-modal="true"]:not([hidden])'))return;
+    const zh = document.documentElement.lang.toLowerCase().startsWith('zh');
+    const previous = document.activeElement;
+    const items=[];
+    for(const el of document.querySelectorAll(keys)){
+      if(el.tabIndex<0 || el.matches(':disabled,[aria-disabled=true]') || el.closest('[hidden],[inert],[aria-hidden=true]') || !el.getClientRects().length || getComputedStyle(el).visibility!=='visible')continue;
+      const label = el.getAttribute('aria-label') || el.labels?.[0]?.textContent || el.title ||
+        el.getAttribute('placeholder') || (el.matches('button,a,summary,[role=button]') ? el.textContent : '') || el.name || el.id;
+      if(!label)continue;
+      const text=label.trim().replace(/\s+/g,' ').slice(0,112);
+      if(text)items.push({el,text});
+    }
+    dlg=document.createElement('dialog');
+    dlg.setAttribute('data-lx-find','');
+    const heading=zh?'查找操作':'Find a control';
+    dlg.setAttribute('aria-label',heading);
+    function child(type,text,parent=dlg){
+      const e=document.createElement(type);
+      if(text)e.textContent=text;
+      parent.append(e);return e;
+    }
+    child('strong',heading);
+    const close=child('button',zh?'关闭':'Close');
+    close.type='button';
+    close.addEventListener('click',dismiss);
+    const input=child('input');
+    input.setAttribute('aria-label',heading);
+    input.autocomplete='off'; input.spellcheck=false;
+    input.placeholder=zh?'输入按钮或输入框名称':'Search buttons and fields';
+    const info=child('small');
+    info.setAttribute('role','status');
+    const list=child('div');
+    const hint=child('small',zh?'回车只移动焦点，Esc 返回。':'Enter moves focus only. Esc returns.');
+    const box=dlg;
+    for(const type of ['click','input','change','keyup'])box.addEventListener(type,e=>e.stopPropagation());
+    function dismiss(){
+      if(!box.open)return;
+      box.close();box.remove();dlg=null;
+      if(previous?.isConnected)previous.focus({preventScroll:true});
+    }
+    function go(el){
+      if(!el?.isConnected)return;
+      dismiss();
+      el.focus({preventScroll:true});
+      el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+    }
+    function render(){
+      list.replaceChildren();
+      const terms=input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const matches=items.filter(row=>terms.every(t=>row.text.toLowerCase().includes(t)));
+      info.textContent=matches.length?(zh?matches.length+' 个匹配项':matches.length+' matches'):(zh?'没有匹配项，试试更短的词。':'No match. Try a shorter term.');
+      for(const row of matches){
+        const b=child('button',row.text,list);
+        b.type='button';b.setAttribute('data-target','');
+        b.addEventListener('click',()=>go(row.el));
+      }
+    }
+    input.addEventListener('input',render);
+    box.addEventListener('keydown',event=>{
+      if(event.isComposing)return;
+      event.stopPropagation();
+      if(event.key==='Escape'){event.preventDefault();dismiss();return;}
+      if(event.key==='Enter'&&event.target===input){event.preventDefault();list.firstElementChild?.click();return;}
+      if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+        event.preventDefault();
+        const down=event.key==='ArrowDown';
+        const next=event.target===input?(down?list.firstElementChild:list.lastElementChild):(down?event.target.nextElementSibling:event.target.previousElementSibling);
+        (next?.matches('button[data-target]')?next:input).focus();
+      }
+    },true);
+    box.addEventListener('cancel',event=>{event.preventDefault();dismiss();});
+    box.addEventListener('close',()=>{if(dlg===box){box.remove();dlg=null;}},{once:true});
+    document.body.append(box);render();box.showModal();input.focus();
+  }
+  window.addEventListener('keydown',e=>{
+    if(e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.repeat && !e.isComposing && (e.code==='Slash'||e.key==='/')){
+      e.preventDefault();e.stopImmediatePropagation();open();
+    }
+  },true);
+})();</script>
 </body></html>

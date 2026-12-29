@@ -1,7 +1,7 @@
 {
   "name": "lxtextmend",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Repair pasted paragraphs and line breaks without losing the original text.",
   "type": "module",
   "license": "MIT",

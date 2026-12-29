@@ -1,3 +1,4 @@
+import addFinder from '../workspace.cjs';
 import {readFileSync,writeFileSync,existsSync,mkdirSync} from 'node:fs';
 import {icon} from '../ui/icons.mjs';
 const uri=p=>new URL('../'+p,import.meta.url);
@@ -13,6 +14,7 @@ const page=read('ui/page.html').replace('</body>',()=>'<!--\n'+read('LICENSE')+'
  .replace(/:([a-z]+):/g,(_,name)=>icon(name));
 const csp="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
 function produce(name,body) {
+ if (name==='LXTextMend.html') body=addFinder(body);
  if(checking) {
    if(!existsSync(uri(name))||read(name)!==body)throw Error('Rebuild '+name+' with node scripts/build.mjs');
  }else writeFileSync(uri(name),body);
